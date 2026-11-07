@@ -1,9 +1,12 @@
 # Portability Gate — Assessment
 
-> Working paper. No change is authorized by filling this form. Label every claim **OBSERVED / INFERRED / UNKNOWN** and provide source.
+> Working paper. No change is authorized by filling this form. Label every claim **OBSERVED SOURCE / REPORTED RESULT / REPRODUCED / PRODUCTION OBSERVED / INFERRED / UNKNOWN** and provide source.
 
 ## Identity and decision trigger
 
+- Current-action recommendation (STAY / OPTIMIZE / ISOLATE / PARTIAL PORT / FULL MIGRATION / INVESTIGATE):
+- Migration readiness (BLOCKED / ASSESSABLE / PILOT APPROVED / ROLLOUT APPROVED):
+- Evidence scope (source only / tests reproduced / live observability) and gaps:
 - Assessment ID/date/author:
 - Target repo(s), pinned commit(s), branch and deployed version(s):
 - Component, entry points, current language/runtime, boundary:
