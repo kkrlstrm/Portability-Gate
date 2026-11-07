@@ -4,12 +4,12 @@
 
 Determine whether to **STAY**, **OPTIMIZE**, **ISOLATE**, **PARTIAL PORT**, **FULL MIGRATION**, or **INVESTIGATE**. This applies to Python, JavaScript/TypeScript, Go, Rust, Java, or any other source/target language. The target is not chosen in advance. Migration is not a synonym for optimization or modernization.
 
-**Standing rule:** assess read-only. No edits, dependency installation, production calls, migration implementation, infrastructure mutation, or benchmark that changes persistent state without explicit authorization. A request to "assess migration" is not approval to migrate.
+**Two separate outputs:** a **present-action recommendation** (which may be STAY with named evidence gaps) and **migration readiness** (BLOCKED / ASSESSABLE / PILOT APPROVED / ROLLOUT APPROVED). A negative recommendation does not claim the environment is fully verified; a migration authorization requires all applicable proof gates.\n\n**Standing rule:** assess read-only. No edits, dependency installation, production calls, migration implementation, infrastructure mutation, or benchmark that changes persistent state without explicit authorization. A request to "assess migration" is not approval to migrate.
 
 ## Decision rules: hard gates before trade-off scoring
 
 - A failed safety gate is **not** offset by low latency, reduced cost, or fewer LOC.
-- Evidence must identify a verifiable source (path + symbol + line, command output, trace, dashboard window, deployment manifest, or named human owner). Distinguish **observed**, **inferred**, and **unknown**.
+- Evidence must identify a verifiable source (path + symbol + line, command output, trace, dashboard window, deployment manifest, or named human owner). Grade evidence as **OBSERVED SOURCE**, **REPORTED RESULT** (not rerun), **REPRODUCED** (actual command and artifacts), **PRODUCTION OBSERVED** (authorized operational record), **INFERRED**, or **UNKNOWN**. Never treat published repository benchmark figures as independently reproduced.
 - Keep *requirements* separate from *solution preference*. No "Python is slow", "Rust is safe", or "Go scales" without workload-level evidence.
 - Prefer the smallest *reversible* change that solves a documented problem. Sunk cost is not a reason to stay; novelty is not a reason to leave.
 - Don't conflate structural translation (same behavior/architecture) with redesign. Redesign invalidates simple line-for-line parity assumptions and requires separate acceptance criteria.
@@ -30,7 +30,7 @@ Establish a reproducible representative baseline:
 - operational cost: delivery speed, debugging, packaging, on-call burden, security support, development effort, and team/agent fluency;
 - measurement quality: sample count, repeats, confidence/variance and measurement overhead.
 
-**Rule:** no universal language performance estimates. Compare on identical workloads, resource ceilings, and realistic deployment conditions. If baseline cannot be reproduced, **INVESTIGATE**.
+**Rule:** no universal language performance estimates. Compare on identical workloads, resource ceilings, and realistic deployment conditions. If a proposed migration needs quantitative justification and the baseline cannot be reproduced, migration readiness is **BLOCKED/INVESTIGATE**. This does **not** preclude a low-cost **STAY** recommendation where there is no credible reason to change: record the evidence gaps and a revisit trigger.
 
 ## G2 — Competing alternatives: cheap fixes first
 
@@ -71,7 +71,7 @@ Capture current behavior and approved contracts in a language-neutral harness: g
 - Avoid only testing imported internals that will disappear. Avoid mutating production resources while recording fixtures.
 - Pin inputs, versions, test configuration, and evidence artifacts. Do not let implementing agents change the oracle inside their own fix loops.
 
-Without a sensitive, independent judge -> **INVESTIGATE**, not an unguarded port.
+Without a sensitive, independent judge -> **BLOCK any migration**, not an unguarded port. An unchanged implementation need not commission a new judge merely to remain unchanged.
 
 ## G5 — Smallest valuable pilot
 
@@ -81,7 +81,7 @@ Evaluate side-by-side using the same fixtures and deployment ceilings. Include c
 
 ## G6 — Verdict and authorization
 
-Apply hard gates first (G0–G5). A *possible* win is insufficient. Use [templates/DECISION-RECORD.md](templates/DECISION-RECORD.md).
+Apply hard gates first (G0–G5) **for any language-changing approval**. A *possible* win is insufficient. For a STAY/OPTIMIZE recommendation with no migration authorized, mark gates not performed or blocked rather than implying full certification. State separately: **(1) current recommendation; (2) migration readiness; (3) evidence gaps and revisit triggers.** Use [templates/DECISION-RECORD.md](templates/DECISION-RECORD.md).
 
 | Verdict | Required logic |
 |---|---|
