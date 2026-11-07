@@ -4,7 +4,9 @@
 
 Determine whether to **STAY**, **OPTIMIZE**, **ISOLATE**, **PARTIAL PORT**, **FULL MIGRATION**, or **INVESTIGATE**. This applies to Python, JavaScript/TypeScript, Go, Rust, Java, or any other source/target language. The target is not chosen in advance. Migration is not a synonym for optimization or modernization.
 
-**Two separate outputs:** a **present-action recommendation** (which may be STAY with named evidence gaps) and **migration readiness** (BLOCKED / ASSESSABLE / PILOT APPROVED / ROLLOUT APPROVED). A negative recommendation does not claim the environment is fully verified; a migration authorization requires all applicable proof gates.\n\n**Standing rule:** assess read-only. No edits, dependency installation, production calls, migration implementation, infrastructure mutation, or benchmark that changes persistent state without explicit authorization. A request to "assess migration" is not approval to migrate.
+**Two separate outputs:** a **present-action recommendation** (which may be STAY with named evidence gaps) and **migration readiness** (BLOCKED / ASSESSABLE / PILOT APPROVED / ROLLOUT APPROVED). A negative recommendation does not claim the environment is fully verified; a migration authorization requires all applicable proof gates.
+
+**Standing rule:** assess read-only. No edits, dependency installation, production calls, migration implementation, infrastructure mutation, or benchmark that changes persistent state without explicit authorization. A request to "assess migration" is not approval to migrate.
 
 ## Decision rules: hard gates before trade-off scoring
 
