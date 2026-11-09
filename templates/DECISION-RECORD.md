@@ -2,7 +2,10 @@
 
 **Decision ID:** PG-YYYY-NNN  
 **Status:** PROPOSED / APPROVED FOR PILOT / APPROVED FOR ROLLOUT / REJECTED / SUPERSEDED  
-**Decision (one):** STAY / OPTIMIZE / ISOLATE / PARTIAL PORT / FULL MIGRATION / INVESTIGATE
+**Language decision (one):** STAY / STAY — unmeasured / PARTIAL PORT / FULL MIGRATION / INVESTIGATE  
+**Migration readiness:** NOT PURSUED / BLOCKED / ASSESSABLE / PILOT APPROVED / ROLLOUT APPROVED  
+**Engineering actions:** none / listed below  
+**Fit note:** 
 
 ## Executive decision (three sentences maximum)
 
@@ -10,21 +13,28 @@
 - What evidence distinguishes the selected option from the cheapest credible alternative:
 - Expected impact and remaining uncertainty:
 
+## Engineering actions
+
+| # | Type | Change | Status (PROPOSED / APPROVED FOR PILOT / APPROVED FOR ROLLOUT / REJECTED) | Threshold | Rollback class | Judge | Owner |
+|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | |
+
 ## Inputs and evidence
 
-- Scope, pinned repository SHA(s), deployed versions and owner:
+- Decision object, members, pinned repository SHA(s), deployed versions and owner:
 - Assessment reference:
+- Minimum evidence sweep result (or why `STAY — unmeasured`):
 - Dependency census, all critical/unknown edges and reviewer:
-- Independent judge fixtures, mutation sensitivity and results:
+- Judge fixtures, mutation sensitivity (detected / seeded) and results, including existing checks:
 - Baseline/pilot benchmark commands, environment and results:
 - Total lifecycle economics, break-even assumptions and maintenance costs:
-- Rejected alternatives (including STAY and OPTIMIZE) and falsifiable reasons:
+- Rejected alternatives (including STAY and in-language actions) and falsifiable reasons:
 
 ## Gate disposition
 
-| Gate | PASS / BLOCK / N/A | Link to evidence | Conditions and owner |
+| Gate | PASS / PARTIAL / BLOCK / NOT PURSUED / N/A | Link to evidence | Conditions and owner |
 |---|---|---|---|
-| G0 Scope | | | |
+| G0 Scope and sweep | | | |
 | G1 Baseline | | | |
 | G2 Alternatives | | | |
 | G3 Dependencies | | | |
