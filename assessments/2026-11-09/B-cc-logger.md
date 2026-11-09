@@ -43,6 +43,7 @@ So exit 3 is a **stale, benign-looking boot race** — but it shows a design cho
 |---|---|---|---|
 | Hot-path HTTP latency (FastAPI stack, no DB) | p50 0.59 ms, p90 0.68 ms, max 21.2 ms (n=25) | `curl -w %{time_total}` on `GET /openapi.json` ×25 | REPRODUCED |
 | `/hook` latency seen by Claude Code | UNKNOWN; handler only parses JSON and `put_nowait` (`app.py:118–126`), so INFERRED ≈ the row above unless the event loop is blocked | POST forbidden by brief | INFERRED |
+| Hook errors Claude Code recorded (Stop hook) | Transcripts modified in the last 30 days hold ≥3,611 `stop_hook_summary` records for the cc-logger URL with `hookErrors: []` and 2 with `"socket hang up"`; no timeout errors seen. The grep was coarse (records grouped by their first 280 characters), so treat these as lower bounds. Only Stop is summarised this way; Pre/PostToolUse hook errors were not counted. | `grep` over `~/.claude/projects/**/*.jsonl`, `-mtime -30` | PRODUCTION OBSERVED (lower bound) |
 | Worst sync event-loop block | 398 ms (`_iter_text_blocks`) + 385 ms (`scan_transcript_stats`) on the largest local transcript (144.8 MB, 6,948 text blocks); 2 MB file: 4.4 ms | `.venv/bin/python`, `time.perf_counter`, read-only | REPRODUCED |
 | DB round trip (`/healthz` = `SELECT 1` on the shared connection) | p50 124 ms, p90 267 ms, max 395 ms (n=25) | `curl` ×25 | REPRODUCED |
 | RSS / footprint | python 33.7 MB RSS (stable over 6 samples, 25 s), `uv` wrapper 5.0 MB; `footprint` 54 MB | `ps -o rss`, `footprint -p 1572` | PRODUCTION OBSERVED |
