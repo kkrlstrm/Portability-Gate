@@ -4,11 +4,13 @@
 
 ## Scope and discovery context
 
+- Decision object (component / stack / deployment set / packaging layer / fleet):
 - Candidate slice and stable public boundary:
 - Source and dependency repo(s), SHA(s):
-- Production/deployed runtime(s), version(s), environments:
+- Production/deployed runtime(s), version(s), environments; deployed artifacts with no recorded source SHA:
 - Topology diagrams, config and manifests examined:
-- Cross-repo search scope, access gaps, runtime trace interval:
+- Cross-repo search scope, access gaps, runtime trace interval, log retention window:
+- Checks refused by policy (BLOCKED) and who can unblock:
 - Data stores / queues / scheduled jobs:
 - Owners interviewed and sources of consumer inventory:
 - Known missing visibility:
@@ -17,12 +19,29 @@
 
 | ID | From | To | Direction (IN/OUT/SHARED) | Layer | Contract and semantics | Direct/transitive | Discovery evidence | Owner | Severity | Disposition |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E-001 | | | | imports/API/event/data/ops/security | | | path+line, trace, manifest | | | preserved/adapter/dual-run/retired/UNKNOWN |
+| E-001 | | | | imports/API/event/data/ops/security/build/distribution/embedded-language | | | path+line, trace, manifest | | | preserved/adapter/dual-run/retired/UNKNOWN |
+
+## Deployment instances
+
+| Instance | Where | Version / SHA | Reads / writes shared state | Owner |
+|---|---|---|---|---|
+| I-001 | | | | |
+
+## Matrix census (stack, deployment set, packaging layer or fleet)
+
+| Member | Runtime(s) and version | What executes at run time | Base / installer / pin | Closure size | Shared state written | Secrets manifest | Scheduler | Combines with siblings (parallel / serial / ordering contract) |
+|---|---|---|---|---|---|---|---|---|
+| M-001 | | | | | | | | |
 
 ### Required census check
 
 - [ ] Direct + transitive incoming imports, external call sites, SDK clients and shell invocations
-- [ ] Dynamic imports/reflection/plugins and generated code
+- [ ] Dynamic imports (including by file path)/reflection/plugins and generated code
+- [ ] Embedded languages: regex dialect, rule/template DSLs, formatting; other tools that evaluate the same expressions
+- [ ] Generic shared tables: every reader and writer of each key prefix, across all repositories
+- [ ] Build and supply chain: base tags, installers, pins vs ranges, builder cache, checksums
+- [ ] Distribution channels: team packages, vendored copies, baked images, installs on other machines
+- [ ] Deployed-but-unsourced apps, jobs or machines
 - [ ] Direct + transitive outgoing imports, APIs, worker/job calls and third-party dependencies
 - [ ] HTTP/gRPC/CLI exit codes, streaming, errors, headers, auth, rate limits and payload versions
 - [ ] Event queues/webhooks, ordering, idempotency, retries, dead letters and replay

@@ -1,7 +1,9 @@
 # Portability Gate — Judge, Pilot and Rollout Plan
 
-## Independent judge (before port)
+## Independent judge (before any contract-changing change)
 
+- Change type (port / RECONFIGURE / OPTIMIZE / REDESIGN / REPACKAGE / ISOLATE) and judge pattern (VALIDATION.md):
+- Existing checks relied on by a binding contract: seeded mutants detected / seeded; outputs not covered:
 - Contract boundary and invocation adapter:
 - Judge owner independent of implementer:
 - Source version and expected outputs with fixture provenance:
@@ -44,7 +46,8 @@ Required edge scenarios: malformed input, transient failure, retries, cancellati
 ## Rollout / recovery
 
 - Release owner, on-call and approvers:
-- Rollback class (R0 stateless / R1 compatible state / R2 compensating recovery / R3 no safe rollback):
+- Rollback class (R0-config configuration only / R0 stateless / R1 compatible state / R2 compensating recovery / R3 no safe rollback); sections below scale to it (FRAMEWORK.md G5):
+- For scheduled jobs: can a deploy interrupt a running job, and is an interrupted job re-run?
 - Feature flags/traffic routing/version pinning:
 - Canary cohort/percentage and duration (based on system requirements):
 - Shadow/differential comparison and side-effect suppression:
