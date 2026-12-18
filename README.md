@@ -1,12 +1,32 @@
 # Portability Gate
 
-**Migrate when the evidence warrants it. Stay when it doesn't.**
+**Before you rewrite, know why.**
 
-A language-neutral decision framework for software migrations, focused on **observable benefit, dependency blast radius, behavioral parity, and reversibility**. It ships as an agent skill for Claude Code, Codex and other coding agents, and works equally as a checklist for human reviewers.
+A system can need a redesign and still be written in the right language. Portability Gate helps you decide whether to rewrite, how much to replace, and whether switching languages is worth the cost.
 
-**This is a decision framework, not an automatic translator.** Its first job is to answer whether a migration should happen at all. Python, TypeScript/JavaScript, Go, Rust or any other candidate must earn its selection.
+It runs as a **skill for Claude Code, Codex, and other coding agents**. Your agent interviews you, reviews the code read-only, and compares a rewrite with smaller fixes. You get a recommendation, the evidence behind it, and **what would change the verdict**. You can also use the [framework](skills/portability-gate/FRAMEWORK.md) by hand for any language pair.
 
-## Install
+For example, in our [retrospective on Dropbox’s sync engine](assessments/retrospective/dropbox-nucleus.md), the old data model treated a file move as a delete followed by an add. A failure between the two could lose a file on another device. **That’s a strong case for a new data model. Is it a case for leaving Python?** The published evidence left that question open.
+
+[Try it](#quick-start) · [See a field assessment](assessments/2026-11-07/callusguard.md) · [Explore a decision matrix](assessments/retrospective/discord-read-states.md#decision-matrix)
+
+## What you get back
+
+Here’s the short version of a [read-only review of callusguard](assessments/2026-11-07/callusguard.md), a Python hook that runs before a coding agent calls a tool.
+
+> **Verdict — STAY in Python.** The hook uses only the standard library. The available measurements don’t show whether Python startup adds a delay users can feel.
+>
+> **What a port could break.** Claude Code and Codex expect different output and exit behavior. A faster binary could match every rule and still send the wrong signal to the host.
+>
+> **What would change the verdict.** If startup causes a measurable delay, test a compiled hook in isolation. Keep the rest of the CLI in Python.
+>
+> **Smallest next step.** Measure startup and rule evaluation separately on representative calls.
+
+The full review separates **what to do now** from **whether a migration is ready to ship**. You can decide to stay today with open questions. Recommending a port takes more evidence, including a representative pilot and an independent test that catches deliberately broken behavior.
+
+## Quick start
+
+### Install
 
 **Claude Code (plugin):**
 
@@ -27,11 +47,13 @@ On older Claude Code versions, add the marketplace first:
 - Codex: `<repo>/.agents/skills/portability-gate/`
 - Other agents: give the agent the folder and point it at `SKILL.md`. The skill reads its framework and templates from the same folder.
 
-## Use
+### Use
 
-> Run Portability Gate on [component/repo]. Should it stay, be optimized, be isolated, be partially ported or be fully migrated? Start read-only and interview me first.
+> Run Portability Gate on our API service. We’re considering a move from Python to Go because p99 latency has gone up. Interview me first, then review the repo read-only. Compare the port with the smallest fix in Python. Tell me what you recommend and what evidence would change your mind.
 
-The agent then:
+Substitute your component and the problem you’re trying to solve. You can leave the target language open. The assessment stays in the conversation unless you approve writing files. Tests, benchmarks, web research, and throwaway prototypes each need permission.
+
+## How the review works
 
 1. **Interviews you** about why this is being asked now, where the system is going, hard constraints, the languages your team works in, who calls the system from outside the repository, and what it is allowed to do during the assessment ([INTERVIEW.md](skills/portability-gate/INTERVIEW.md)).
 2. **Reads the code** without changing it, then asks follow-up questions about what it found.
@@ -51,7 +73,17 @@ The agent then:
 | **FULL MIGRATION** | Narrow changes cannot meet a requirement; a broad port has verified net value, parity and recovery |
 | **INVESTIGATE** | Missing evidence, unbounded dependency radius, no working judge, unsafe rollback, or a port that scores best but has not yet passed its gates |
 
-An agent must never silently treat **PARTIAL PORT** or **FULL MIGRATION** as the expected answer.
+If a port scores highest but still has a blocking issue, the verdict is **INVESTIGATE**. The review names the missing evidence and the cheapest way to get it.
+
+## How the evidence changes the decision
+
+| Review | What tipped the decision |
+|---|---|
+| [Three Python repositories](assessments/2026-11-07/README.md) · read-only field test | **STAY**, with targeted optimization if needed. In one service, the team’s own load test showed that changes in Python already met its simulated target. The review did not rerun those tests. |
+| [Discord Read States](assessments/retrospective/discord-read-states.md) · retrospective | **INVESTIGATE → PARTIAL PORT** in the worked example. The Rust service eliminated latency spikes under load. In the illustrative matrix, the port only wins if the team also values trying Rust as a service language. |
+| [Dropbox Nucleus](assessments/retrospective/dropbox-nucleus.md) · retrospective | **INVESTIGATE** pending a pilot. The case for rebuilding the sync engine was strong. A small experiment could help decide between Rust and a redesign in Python. |
+
+The retrospectives apply the framework to public write-ups after the fact. We chose the [weights and ratings](assessments/retrospective/README.md) to illustrate the method. Neither team published those scores.
 
 ## The decision path
 
@@ -101,6 +133,6 @@ Migration guidance often starts *after* a target language is chosen. Portability
 
 ## Maturity
 
-**v0.2: documentation-only framework, packaged as an agent skill.** It has been field-tested read-only on three Python repositories (all STAY or OPTIMIZE) and applied retrospectively to two published migrations (one PARTIAL PORT, one rewrite supported pending a pilot). It does not yet provide automatic discovery scripts, CI enforcement or empirical migration benchmarks, and it has not been tested against a migration that failed. See [CHANGELOG.md](CHANGELOG.md).
+**v0.2 ships as Markdown instructions and templates for coding agents.** It has been field-tested read-only on three Python repositories (all STAY or OPTIMIZE) and applied retrospectively to two published migrations (one PARTIAL PORT, one rewrite supported pending a pilot). It does not yet provide automatic discovery scripts, CI enforcement or empirical migration benchmarks, and it has not been tested against a migration that failed. See [CHANGELOG.md](CHANGELOG.md).
 
 MIT licensed.
