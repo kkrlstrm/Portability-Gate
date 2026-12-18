@@ -8,7 +8,7 @@
 
 **OBSERVED:** This is a distributed Python >=3.9 CLI package, version 0.6.0 with command entrypoints `callus` and `wroteonly` ([pyproject.toml](https://github.com/kkrlstrm/callusguard/blob/b5cd9105ad8a2e4b44020d3a6947f81a04f953d4/pyproject.toml)). Its core dependency list is **empty**, with optional FastAPI/Postgres telemetry deps, explicitly isolating the synchronous tool-call path. `callusguard/guard/engine.py` is pure stdlib rule matching and restrictive-action precedence; `runner.py` reads stdin hook JSON, selects host based on payload, emits host-specific text/JSON/exit codes, and logs redacted audit data best effort.
 
-**Important nuance:** Unlike `coord`'s push preflight, `runner.py` explicitly **falls open on unexpected errors** to avoid wedging agent sessions. Do not assume all governance components must fail closed; equivalence requires preserving each contract and understanding the security implications of this design. Migrating to a compiled binary might trade cold-start for distribution/ABI complexity and hook compatibility.
+**Important nuance:** Unlike the private coordinator's push preflight ([case C](private-coordinator.md)), `runner.py` explicitly **falls open on unexpected errors** to avoid wedging agent sessions. Do not assume all governance components must fail closed; equivalence requires preserving each contract and understanding the security implications of this design. Migrating to a compiled binary might trade cold-start for distribution/ABI complexity and hook compatibility.
 
 ## G1 — Evidence status
 

@@ -30,7 +30,7 @@ All three examples reveal opaque consumers without deployment access. A static s
 
 ## F5 — Explicit conflicting failure policies (priority: high)
 
-`coord` deliberately blocks shared writes on insufficient confidence; `callusguard` runner falls open on unexpected errors. A blanket "always fail closed" migration instruction would break one system's contract. Judge must protect **specified policy by operation and fault class**, including intentional exceptions, rather than generic language/architecture dogma.
+The private coordinator (case C) deliberately blocks shared writes on insufficient confidence; `callusguard` runner falls open on unexpected errors. A blanket "always fail closed" migration instruction would break one system's contract. Judge must protect **specified policy by operation and fault class**, including intentional exceptions, rather than generic language/architecture dogma.
 
 ## F6 — Differential judge realism (priority: medium)
 

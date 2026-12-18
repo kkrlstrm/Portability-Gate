@@ -1,0 +1,17 @@
+{
+  "name": "portability-gate",
+  "owner": {
+    "name": "Portability Gate contributors"
+  },
+  "metadata": {
+    "description": "Portability Gate: decide whether a language migration is worth it before starting one."
+  },
+  "plugins": [
+    {
+      "name": "portability-gate",
+      "source": "./",
+      "description": "Evidence-first decision framework for language migrations: interview, read-only assessment, decision matrix, and a verdict.",
+      "version": "0.2.0"
+    }
+  ]
+}

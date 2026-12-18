@@ -1,0 +1,11 @@
+{
+  "name": "portability-gate",
+  "description": "Evidence-first decision framework for language migrations: interview, read-only assessment, decision matrix, and a STAY / OPTIMIZE / ISOLATE / PARTIAL PORT / FULL MIGRATION / INVESTIGATE verdict.",
+  "version": "0.2.0",
+  "author": {
+    "name": "Portability Gate contributors"
+  },
+  "homepage": "https://github.com/kkrlstrm/Portability-Gate",
+  "repository": "https://github.com/kkrlstrm/Portability-Gate",
+  "license": "MIT"
+}

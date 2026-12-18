@@ -19,6 +19,8 @@
 - Baseline/pilot benchmark commands, environment and results:
 - Total lifecycle economics, break-even assumptions and maintenance costs:
 - Rejected alternatives (including STAY and OPTIMIZE) and falsifiable reasons:
+- Decision matrix: gate screen, weights (who set them, when), decisive reasons, close-call result, what would reverse it:
+- Intake answers relied on (OWNER STATEMENT) and any still unverified:
 
 ## Gate disposition
 

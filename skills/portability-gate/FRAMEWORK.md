@@ -1,4 +1,4 @@
-# Portability Gate — Decision Standard v0.1
+# Portability Gate — Decision Standard v0.2
 
 ## Purpose and scope
 
@@ -6,12 +6,12 @@ Determine whether to **STAY**, **OPTIMIZE**, **ISOLATE**, **PARTIAL PORT**, **FU
 
 **Two separate outputs:** a **present-action recommendation** (which may be STAY with named evidence gaps) and **migration readiness** (BLOCKED / ASSESSABLE / PILOT APPROVED / ROLLOUT APPROVED). A negative recommendation does not claim the environment is fully verified; a migration authorization requires all applicable proof gates.
 
-**Standing rule:** assess read-only. No edits, dependency installation, production calls, migration implementation, infrastructure mutation, or benchmark that changes persistent state without explicit authorization. A request to "assess migration" is not approval to migrate.
+**Standing rule:** assess read-only. No edits, dependency installation, production calls, migration implementation, infrastructure mutation, or benchmark that changes persistent state without explicit authorization. A request to "assess migration" is not approval to migrate. Two activities are allowed only with their own explicit permission, usually given at intake: web research within a stated cap ([EVIDENCE.md](EVIDENCE.md)), and throwaway spikes outside the target repository ([SPIKES.md](SPIKES.md)).
 
 ## Decision rules: hard gates before trade-off scoring
 
 - A failed safety gate is **not** offset by low latency, reduced cost, or fewer LOC.
-- Evidence must identify a verifiable source (path + symbol + line, command output, trace, dashboard window, deployment manifest, or named human owner). Grade evidence as **OBSERVED SOURCE**, **REPORTED RESULT** (not rerun), **REPRODUCED** (actual command and artifacts), **PRODUCTION OBSERVED** (authorized operational record), **INFERRED**, or **UNKNOWN**. Never treat published repository benchmark figures as independently reproduced.
+- Evidence must identify a verifiable source (path + symbol + line, command output, trace, dashboard window, deployment manifest, named person, or cited URL). Grade every claim with the grades in [EVIDENCE.md](EVIDENCE.md): **PRODUCTION OBSERVED**, **REPRODUCED**, **OBSERVED SOURCE**, **REPORTED RESULT**, **OWNER STATEMENT**, **SPIKE RESULT**, **EXTERNAL REPORT**, **INFERRED**, **UNKNOWN**. Each grade states what it can and cannot support. Never treat published benchmark figures, forum claims or spike timings as reproduced measurements of the target workload.
 - Keep *requirements* separate from *solution preference*. No "Python is slow", "Rust is safe", or "Go scales" without workload-level evidence.
 - Prefer the smallest *reversible* change that solves a documented problem. Sunk cost is not a reason to stay; novelty is not a reason to leave.
 - Don't conflate structural translation (same behavior/architecture) with redesign. Redesign invalidates simple line-for-line parity assumptions and requires separate acceptance criteria.
@@ -19,6 +19,8 @@ Determine whether to **STAY**, **OPTIMIZE**, **ISOLATE**, **PARTIAL PORT**, **FU
 - The agent proposing a change must not be the only party adjudicating its correctness. Human approval required at G6 and before production writes. The independent judge cannot be relaxed by the implementation agent.
 
 ## G0 — Frame the decision
+
+**Start with the intake interview** ([INTERVIEW.md](INTERVIEW.md)). Round 1, before reading code, collects the trigger, direction and payback horizon, hard constraints, people and languages, known consumers, existing evidence, permissions for this assessment, and the matrix weights. Round 2, after reading code, asks about what was found: unlisted entry points, shared state, failure policies, untested promises. Answers are graded OWNER STATEMENT. Unanswered questions are recorded as UNKNOWN, never filled in by the assessor.
 
 Record: component/surface; source language; operating context (local CLI / lib / service / batch / worker / SDK); owners; release frequency; environment and OS targets; SLAs/SLOs; deadline and why now; users and actual consumers. Document a measurable pain or credible requirement with a date, such as p99 > target, RSS above container limit, unsupported platform, a correctness problem, packaging requirement, or quantified maintenance drag.
 
@@ -49,6 +51,12 @@ For each credible option: name expected gain *and uncertainty*, dependencies and
 **Economics:** Compare lifetime value, not LOC. Estimate:
 `net value = operational savings + measurable capability/correctness benefit - build/verification cost - deployment/rollback cost - interoperability cost - continuing maintenance/training cost - expected regression/incident exposure`.
 Show range and assumptions, horizon and break-even. For non-financial safety requirements, use hard constraints rather than monetizing away safety. Don't claim precise ROI without data.
+
+**External research (opt-in).** With permission, research each candidate target's ecosystem: equivalents for the slice's dependencies, maintenance and license, platform support, known pitfalls for this source → target pair, and published write-ups of comparable migrations. Grade findings EXTERNAL REPORT. They inform ratings and questions; they never pass a gate or establish a baseline. Rules in [EVIDENCE.md](EVIDENCE.md).
+
+**Spikes (opt-in).** With permission, build throwaway spikes to answer single questions that could change a rating: does the target have the library, what does the boundary cost, what does one representative function look like reimplemented, does the obvious in-language fix move the hot path. Spikes run outside the target repository, are time-boxed, are graded SPIKE RESULT, and never become the port. Rules in [SPIKES.md](SPIKES.md).
+
+**Decision matrix.** Draft the [decision matrix](DECISION-MATRIX.md) here and finish it at G6: screen each option against the gates (ELIGIBLE / BLOCKED / OUT), apply the owner's weights fixed at intake, list every reason for and against with its grade, rate options from −2 to +2 relative to STAY, and test the result for close calls and weak evidence. The preliminary verdict comes from this draft.
 
 ## G3 — Dependency radius and boundary closure (blocking)
 
@@ -83,7 +91,7 @@ Evaluate side-by-side using the same fixtures and deployment ceilings. Include c
 
 ## G6 — Verdict and authorization
 
-Apply hard gates first (G0–G5) **for any language-changing approval**. A *possible* win is insufficient. For a STAY/OPTIMIZE recommendation with no migration authorized, mark gates not performed or blocked rather than implying full certification. State separately: **(1) current recommendation; (2) migration readiness; (3) evidence gaps and revisit triggers.** Use [templates/DECISION-RECORD.md](templates/DECISION-RECORD.md).
+Apply hard gates first (G0–G5) **for any language-changing approval**. A *possible* win is insufficient. For a STAY/OPTIMIZE recommendation with no migration authorized, mark gates not performed or blocked rather than implying full certification. State separately: **(1) current recommendation; (2) migration readiness; (3) evidence gaps and revisit triggers.** The recommendation comes from the completed [decision matrix](DECISION-MATRIX.md): the top ELIGIBLE option is the verdict; if the top option is BLOCKED, the verdict is INVESTIGATE with the gates to close; the matrix's close-call and confidence results are reported with it. Use [templates/DECISION-RECORD.md](templates/DECISION-RECORD.md).
 
 | Verdict | Required logic |
 |---|---|
@@ -106,7 +114,7 @@ Authorization, money movement, privacy/PII, destructive actions, credentials, mu
 
 ## Artifacts and stop conditions
 
-- Produce an assessment even when verdict is STAY; concisely document what was checked.
+- Produce an assessment even when verdict is STAY; concisely document what was checked, the intake answers and open questions, the decision matrix, and any spike records.
 - Evidence is append-only for evaluations; corrections cite previous versions rather than silently replacing a benchmark.
 - No implementation before human-approved pilot; no cutover before independent judge and rollback.
 - Agents should finish with a concise verdict, reasons, uncertainties, blast radius, lowest-cost next step and exact authorization requested.

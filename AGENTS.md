@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-For any request to **evaluate** a migration, port, rewrite, or language change, read `skill/SKILL.md` then `FRAMEWORK.md`, `DEPENDENCIES.md`, and `VALIDATION.md`.
+For any request to **evaluate** a migration, port, rewrite, or language change, read `skills/portability-gate/SKILL.md` and follow its operating order. All framework files, references and templates live in `skills/portability-gate/`.
 
 - Start read-only; do not change files or deploy anything unless authorized.
 - Make STAY, OPTIMIZE, ISOLATE, PARTIAL PORT, FULL MIGRATION and INVESTIGATE first-class verdicts.
@@ -9,4 +9,7 @@ For any request to **evaluate** a migration, port, rewrite, or language change, 
 - Never let a performance score override authorization, correctness, state integrity or rollback gates.
 - Never fabricate tool output, measurements, approvals or evidence.
 - Cite immutable artifacts and record agent/human roles.
-- Use templates in `templates/`; do not call an unreviewed report "approved."
+- Use templates in `skills/portability-gate/templates/`; do not call an unreviewed report "approved."
+- Ask before assuming: run the intake interview, and record unanswered questions as UNKNOWN.
+- Web research and spikes need explicit permission and follow `EVIDENCE.md` and `SPIKES.md`.
+- When editing this repository, keep the skill folder self-contained: links inside `skills/portability-gate/` must not point outside it.

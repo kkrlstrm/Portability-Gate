@@ -1,6 +1,6 @@
 # Portability Gate — Assessment
 
-> Working paper. No change is authorized by filling this form. Label every claim **OBSERVED SOURCE / REPORTED RESULT / REPRODUCED / PRODUCTION OBSERVED / INFERRED / UNKNOWN** and provide source.
+> Working paper. No change is authorized by filling this form. Label every claim with a grade from [EVIDENCE.md](../EVIDENCE.md) (**PRODUCTION OBSERVED / REPRODUCED / OBSERVED SOURCE / REPORTED RESULT / OWNER STATEMENT / SPIKE RESULT / EXTERNAL REPORT / INFERRED / UNKNOWN**) and provide the source.
 
 ## Identity and decision trigger
 
@@ -16,6 +16,26 @@
 - Deadline and reason:
 - Current requirement, quantified target, forecast requirement and confidence:
 - In scope / explicitly out of scope:
+
+## Intake
+
+Method: [INTERVIEW.md](../INTERVIEW.md). Record answers as given; do not fill gaps from assumption.
+
+- Interviewed (names/roles) and dates:
+- Permissions given: run tests/benchmarks (yes/no) · web research (yes/no, cap) · spikes (yes/no, count, time box, installs allowed):
+- Hard constraints stated:
+- Direction (one to three years) and payback horizon:
+- Wider goals stated openly (e.g. language standardization):
+- Matrix weights: see [DECISION-MATRIX.md](DECISION-MATRIX.md)
+
+| # | Round | Question | Answer | Who / date | Grade | Verified against code? |
+|---|---|---|---|---|---|---|
+| | 1 | | | | OWNER STATEMENT | |
+| | 2 | | | | | |
+
+**Open questions** (unanswered; each with who could answer it and what it could change):
+
+-
 
 ## Gate status ledger
 
@@ -49,7 +69,7 @@ Where no baseline exists, write UNKNOWN and prescribe a reproducible method.
 
 ## Alternative hypotheses
 
-Always include incumbent and no-rewrite options. Do not assign imaginary scores.
+Always include incumbent and no-rewrite options. Do not score here: ratings belong in the [decision matrix](DECISION-MATRIX.md), where each one must cite reasons and evidence.
 
 | Option | Hypothesized benefit and evidence | Build/verify cost | Operations/dual-stack cost | Risk and integration cost | How to falsify |
 |---|---|---|---|---|---|
@@ -66,6 +86,12 @@ Always include incumbent and no-rewrite options. Do not assign imaginary scores.
 - Cheaper fixes attempted, results, reasons not sufficient:
 - Alternative intentionally not pursued and reason:
 
+## External research and spikes
+
+- External sources used (URL, author/org, published, retrieved, claim used), all graded EXTERNAL REPORT:
+- Searches and page reads used / cap:
+- Spike records ([SPIKE.md](SPIKE.md)) and the rating each one changed:
+
 ## Evidence risk and next action
 
 - Dependency census file/reference:
@@ -74,6 +100,7 @@ Always include incumbent and no-rewrite options. Do not assign imaginary scores.
 - Pilot proposal and predeclared passing threshold:
 - Rollback class R0/R1/R2/R3 and feasibility:
 - Explicit non-performance contract risks:
+- Decision matrix ([DECISION-MATRIX.md](DECISION-MATRIX.md)) reference, close-call result and confidence check:
 - Preliminary verdict (STAY/OPTIMIZE/ISOLATE/PARTIAL PORT/FULL MIGRATION/INVESTIGATE):
 - Confidence (LOW/MEDIUM/HIGH) and why:
 - Smallest authorized next step **requested**, not assumed:
